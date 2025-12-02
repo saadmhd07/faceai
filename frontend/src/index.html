@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Face AI</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .avatar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #avatar.neutral  { background-color: #eeeeee; }
+    #avatar.happy    { background-color: #c8f7c5; transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 200, 0, 0.2); }
+    #avatar.sad      { background-color: #c5d8f7; }
+    #avatar.angry    { background-color: #f7c5c5; transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 0, 0, 0.2); }
+    #avatar.surprised{ background-color: #f7f3c5; transform: scale(1.08); box-shadow: 0 0 25px rgba(255, 215, 0, 0.3); }
+
+    #avatar.talking {
+      animation: talking 0.3s infinite alternate;
+    }
+
+    @keyframes talking {
+      from { transform: translateY(0) scale(1.02); }
+      to   { transform: translateY(-4px) scale(1.05); }
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .panel {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f9fafb;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+    }
+
+    .text-box {
+      min-height: 2rem;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Face AI 🎭</h1>
+
+    <div class="avatar-container">
+      <div id="avatar" class="neutral">😐</div>
+      <small id="statusText">Click “Talk” and ask something</small>
+    </div>
+
+    <button id="talkBtn">🎤 Talk</button>
+
+    <div class="panel">
+      <h3>You said</h3>
+      <div id="transcript" class="text-box"></div>
+    </div>
+
+    <div class="panel">
+      <h3>AI</h3>
+      <div id="reply" class="text-box"></div>
+    </div>
+  </div>
+
+  <script src="./avatar/avatarConfig.js"></script>
+  <script src="./avatar/Avatar.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

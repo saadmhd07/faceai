@@ -1,0 +1,71 @@
+# ----------------------------
+# PYTHON / BACKEND
+# ----------------------------
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pydist
+*.egg-info/
+*.egg
+
+# IDE / tooling cache
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+ruff_cache/
+
+# Environment variables
+backend/.env
+.env
+.env.*
+*.env
+
+# Logs
+*.log
+logs/
+
+# Uvicorn / Gunicorn reload artifacts
+*.pid
+
+# ----------------------------
+# FRONTEND
+# ----------------------------
+
+# Node (if you add a modern frontend later)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+dist/
+build/
+
+# Frontend generated assets
+frontend/.cache/
+frontend/dist/
+frontend/node_modules/
+
+# ----------------------------
+# SYSTEM / OS
+# ----------------------------
+
+.DS_Store
+Thumbs.db
+
+# ----------------------------
+# EDITORS
+# ----------------------------
+
+# VSCode
+.vscode/
+.history/
+
+# JetBrains (PyCharm/WebStorm/etc)
+.idea/

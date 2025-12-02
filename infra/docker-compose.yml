@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ../backend
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ../frontend/src:/app
+    command: python -m http.server 5173
+    ports:
+      - "5173:5173"
